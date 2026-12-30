@@ -9,6 +9,7 @@
     <prerequisites>
       <li>PRF_CoreTierIII</li>
       <li>AdvancedFabrication</li>
+      <li>PRF_BasicDrones</li>
     </prerequisites>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
