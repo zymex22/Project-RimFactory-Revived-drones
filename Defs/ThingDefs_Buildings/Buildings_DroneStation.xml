@@ -129,7 +129,7 @@
   <ThingDef ParentName="PRF_DroneStationBase">
     <defName>WarDroneStation</defName>
     <label>War helper drone station</label>
-    <description>A station filled with drones ready to help your pawn when panic break out in your colony, they are not able to fight but will help you put out fire, refuel your mortars, and by patches it can rescue and capture downed pawns.</description>
+    <description>A station filled with drones ready to help your pawns when panic breaks out in your colony. They are not able to fight, but will help you put out fires, haul and refuel your mortars. With the Capture Them mod they can also capture downed pawns.</description>
     <thingClass>ProjectRimFactory.Drones.Building_DroneStationSpecialGraphics</thingClass>
     <graphicData>
       <texPath>Drones/WarDroneStation</texPath>
@@ -154,7 +154,10 @@
         </workTypes>
       </li>
     </modExtensions>
-    <comps>
+    <comps Inherit="false">      <!-- replaces the list from the base, so this station only holds 10 drones instead of base that has 20 -->
+      <li>
+        <compClass>ProjectRimFactory.Common.CompPRFHelp</compClass>
+      </li>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
         <shortCircuitInRain>false</shortCircuitInRain>
@@ -162,7 +165,7 @@
       </li>
       <li Class="CompProperties_Refuelable">
         <fuelConsumptionRate>0</fuelConsumptionRate>
-        <fuelCapacity>10</fuelCapacity>
+        <fuelCapacity>10</fuelCapacity>      <!-- Max Drone Amounts -->
         <fuelConsumptionPerTickInRain>0</fuelConsumptionPerTickInRain>
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
         <fuelFilter>
@@ -173,6 +176,17 @@
         <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
         <initialConfigurableTargetFuelLevel>1</initialConfigurableTargetFuelLevel>
         <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+      </li>
+      <li Class="ProjectRimFactory.Common.CompProperties_PowerWorkSetting">
+        <!-- Speed Settings -->
+        <floatrange_SpeedFactor>1~1</floatrange_SpeedFactor>
+        <powerPerStepSpeed>0</powerPerStepSpeed>
+        <powerStepFactor>1</powerStepFactor>
+        <!-- Range Settings -->
+        <floatrange_Range>0~0</floatrange_Range>
+        <powerPerStepRange>0</powerPerStepRange>
+        <allowManualRangeTypeChange>false</allowManualRangeTypeChange>
+        <rangeType>ProjectRimFactory.Common.RectRange</rangeType>
       </li>
     </comps>
     <researchPrerequisites>
